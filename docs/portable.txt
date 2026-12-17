@@ -1,0 +1,98 @@
+OneTake 0.9.0 | Windows x64 | Portable preview
+
+Extract the entire ZIP into a writable local folder. Keep ffmpeg.exe and
+selfie.onnx beside OneTake.exe. No installation or administrator access is required.
+
+Create a project with Ctrl+N or open project.json with Ctrl+O.
+You can also drop a project folder or project.json onto the project list,
+or pass either path to OneTake.exe as its first argument.
+Choose a display or window. Camera and microphone are optional and off by
+default. Select Preview sources to enable the chosen inputs. Check the
+preview and input meter, then select Start recording. Use Stop recording
+and wait for the saved take confirmation. Close preview to release devices.
+Do not minimize the captured window. You can minimize OneTake itself.
+Use Force CPU encoding before preview if the hardware encoder is unreliable.
+
+Before preview, open Teleprompter and paste your script. Use # for headings,
+**bold** for emphasis and - for bullets. Select Done. Drag the reader to
+move it, scroll with the wheel or select Play. Top rewinds the script.
+Ctrl+Alt+Space toggles scrolling. If reserved, OneTake tries Ctrl+Alt+F8.
+Ctrl+Alt+T hides or shows the reader. Ctrl+Alt+L toggles click-through.
+Check Teleprompter for available keys, speed, opacity, font and width.
+The script is discarded when leaving the project. Keep your own copy.
+The floating controls appear during preview. Drag the timer to move them.
+If Windows cannot confirm capture exclusion, both panels stay hidden.
+Make a short test on the target display before presenting.
+
+Each take has a separate folder in media/ with screen.mkv, timing.json and
+optional camera.mkv and microphone.wav. The camera overlay in the preview
+is not baked into screen.mkv. Use a media player to inspect each file.
+During preview, Ctrl+Alt+R starts or stops recording. Ctrl+Alt+P pauses
+or resumes. Ctrl+Alt+M adds a mistake marker. Check the displayed keys:
+if M is occupied, the app tries K. Change letters in Preferences.
+Wait for Paused before resuming. Each resume creates a separate take.
+While paused, preview devices stay active. No paused footage is saved.
+Expand Recorded files to see markers and their take-relative times.
+Choose Edit timeline to release the preview devices and start editing.
+Stop a paused recording before switching projects or closing OneTake.
+Click the waveform to select a
+clip. Space plays or pauses. Left and Right step through frames. Use S to
+split, Delete to remove a clip, and Move left or Move right to reorder it.
+Adjust the selected camera with Show camera, Circle, Rounded, Size, X and Y.
+Red pins mark mistakes. Amber spans are possible silences. Use Find silence
+and Remove this silence only if the matching screen action can be skipped.
+Ctrl+Z undoes and Ctrl+Y redoes while the editor is open. Ctrl+S saves your
+edit decisions. Add take restores an entire source at the end of the edit.
+The source media stays intact. Use Recorder to return to capture.
+
+In Edit timeline, select Blur background and adjust Strength. This applies
+to visible camera clips throughout the project, in playback and export.
+Use Ctrl+S to keep the setting. The original camera track stays sharp.
+If Windows ML cannot load the model, check selfie.onnx or turn off blur.
+Check edges and motion before sharing. Blur cannot guarantee confidentiality.
+Hide the camera on a clip if the background must stay private.
+
+Under Voice, select Clean to process the retained microphone audio locally.
+The first pass pauses playback. Wait for the loudness reading, then play.
+Switch between Original and Clean to compare. Original also cancels a
+pending pass. The selection applies to export. Press Ctrl+S to remember it.
+The waveform and silence highlights always refer to the raw recordings.
+Processing uses up to 692 MB of temporary disk space per hour in cache.
+Close the editor before moving the project. Original WAV files stay intact.
+
+From the timeline, choose Export MP4. Select Standard (1080p) or Compact
+(720p) and click Export. The current edit is rendered, including unsaved
+changes. Mute only affects playback. Save the project separately with Ctrl+S.
+OneTake tries hardware H.264 and retries on the CPU if encoding fails.
+Use Force CPU encoding to skip the hardware attempt. Use Cancel export to
+stop the job and wait for cleanup before closing the application.
+Find the numbered MP4 in the project exports folder. Show in folder opens
+Explorer. Earlier outputs stay in place. Temporary audio needs about 346 MB
+per hour in addition to the video. An abrupt shutdown may leave a .render-
+folder with unencrypted media. Keep confidential projects on a local disk.
+
+
+If an interrupted take is detected, open its project and select Recover
+a copy. The original media stays in place. Skip for now defers recovery.
+The last incomplete cluster and markers beyond it may be lost.
+A lost microphone produces silence and a lost camera produces black.
+Stop, close preview and refresh sources before reconnecting devices.
+Recording warns below 1 GiB and stops below 256 MiB of free space.
+
+Ctrl+S saves changes to notes and the export preset. Saving a take
+also commits outstanding changes. Use a short test before a live demo.
+
+Projects are stored in Projects beside the executable by default. Change
+the default folder in Preferences. Move an entire project folder to keep
+its media and recovery data together. Reopen project.json after moving it.
+Save keeps the previous version in recovery/project.backup.json. To recover
+it, close the project, preserve the current project.json separately, then
+copy the backup to the project root and name the copy project.json.
+
+Notes and paths are stored in plain text. The local settings.json contains
+preferences and recent paths. Clear list only removes recent entries.
+OneTake.log contains event names and timestamps. Use a local folder outside
+sync services for confidential work. This preview is unsigned.
+
+Licensed under GPL-3.0-or-later. See LICENSE and THIRD_PARTY_NOTICES.txt.
+

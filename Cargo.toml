@@ -1,0 +1,3 @@
+[workspace]
+members = ["crates/onetake-probe", "crates/onetake-core", "crates/onetake-app"]
+resolver = "2"
